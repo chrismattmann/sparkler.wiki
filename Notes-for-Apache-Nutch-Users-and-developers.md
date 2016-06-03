@@ -3,12 +3,15 @@ This document explains some of the design choices made for building Sparkler.
 Sparkler is heavily influenced by the internals of Apache Nutch. In fact some of the pieces of Apache Nutch have been planned to reuse (thus you see Nutch as a dependent library for build).
 
 ## Note 0: Hello Apache Spark
-Two main motivations of this crawler are  (1) to improve the performance of crawler by making use of some of the advancements in Distributed computing. (2) Make it easy to use by well packaging the system.
+Two main motivations of this crawler are :
++ to improve the performance of crawler by making use of some of the advancements in Distributed computing.
++ Make it easy to use by well packaging the system.
+
 Sparkler chose to run on top of Apache Spark to gain the advantage of spark goodness like caching, reusable containers etc. So, this runs on Apache Spark and not directly on Hadoop's Map Reduce.
 
 ## Note 1: Crawldb is put on indexed store
 
-We have decided to keep crawldb completely on solr.
+We have decided to keep crawldb completely in Solr index.
 
 **Why solr instead of some custom file on (D)FS?**
 + The realtime analytics/stats of crawl is a MUST have feature and it should be supported from core. Keeping crawldb on an indexed store like Solr helps to support this.
