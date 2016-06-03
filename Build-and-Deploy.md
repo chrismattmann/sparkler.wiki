@@ -15,7 +15,8 @@ Note that the libraries like Solr-client, spark, kafka etc should match with you
 
 ### To deploy and run :
 #### In Local Mode
-+ Apache Solr Server or Solr Cloud (Tested on v6.0.1)
++ Apache Solr Server or Solr Cloud (Tested on v6.0.1):
+   The necessary configuration files are placed under `conf/solr` directory
 
 ## Build Instructions
 + `$ mvn clean compile package assembly:single` should give a `*-jar-with-dependencies.jar` in `target/`
