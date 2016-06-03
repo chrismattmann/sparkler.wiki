@@ -1,0 +1,1 @@
+![Sparkler Flow Diagram](https://raw.githubusercontent.com/USCDataScience/sparkler/8391c2d6cd7164dcc0fd3f7295a468d3a58f2b2b/docs/proposal/Sparkler-Flow.svg)
