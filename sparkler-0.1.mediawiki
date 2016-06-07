@@ -1,0 +1,45 @@
+==Sparkler v0.1==
+
+How to Setup Solr backed Crawldb Store
+
+===Requirements===
+Apache Solr (Tested on 6.0.1)
+
+===Steps===
+
+====1. Download Apache Solr====
+<pre>
+# A place to keep all the files organized
+mkdir ~/work/sparkler/ -p
+cd ~/work/sparkler/
+# Download Solr Binary
+wget "http://apache.mirrors.hoobly.com/lucene/solr/6.0.1/solr-6.0.1.tgz"  # pick your version and mirror
+# Extract Solr
+tar xvzf solr-6.0.1.tgz
+# Add crawldb config sets
+cd solr-6.0.1/
+cp -rv ${SPARKLER_GIT_SOURCE_PATH}/conf/solr/crawldb server/solr/configsets/
+</pre>
+
+====2. Start Solr in Local Mode====
+There are many ways to do this, Here is a relatively easy way to start solr with crawldb
+<pre>
+# from the solr extracted directory
+cp -r server/solr/configsets/crawldb server/solr/
+./bin/solr start
+</pre>
+
+Wait for a while to start the solr,
+Open '''http://localhost:8983/solr/#/~cores/''' in your browser, Follow '''Add Core ''' > then fill ''''crawldb'''' for both ''name'' and ''instanceDir'' form fields and click '''Add Core'''.
+
+Now the Crawldb core is ready, Skip step 3.
+
+====3. Start Solr in Cloud mode====
+// Coming soon
+
+====4. Inject Seed urls ====
+Open a file called '''seed.txt''' and enter your seed urls. Example : 
+<pre>
+http://nutch.apache.org/
+http://tika.apache.org/
+</pre>
