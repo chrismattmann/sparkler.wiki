@@ -1,6 +1,6 @@
 ## Requirements
 ### To Build :
-+ Apache Maven (Tested on v3.0.5)
++ Apache Maven (Tested on v3.3.x)
 + JDK (Tested on Oracle JDK 1.8)
 + Working internet connection to retrieve maven dependencies
 
@@ -19,5 +19,5 @@ Note that the libraries like Solr-client, spark, kafka etc should match with you
    The necessary configuration files are placed under `conf/solr` directory
 
 ## Build Instructions
-+ `$ mvn clean compile package assembly:single` should give a `*-jar-with-dependencies.jar` in `target/`
++ `$ mvn clean compile package` should give a `sparkler-app/target/sparkler-app-xx.jar`
 
