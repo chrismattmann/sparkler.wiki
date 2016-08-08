@@ -19,5 +19,5 @@ Note that the libraries like Solr-client, spark, kafka etc should match with you
    The necessary configuration files are placed under `conf/solr` directory
 
 ## Build Instructions
-+ `$ mvn clean compile package` should give a `sparkler-app/target/sparkler-app-xx.jar`
++ `$ mvn clean org.apache.felix:maven-bundle-plugin:manifest install` should give a `sparkler-app/target/sparkler-app-xx.jar`
 
