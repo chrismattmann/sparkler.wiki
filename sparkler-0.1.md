@@ -28,24 +28,21 @@ cp -r server/solr/configsets/crawldb server/solr/
 ./bin/solr start
 </pre>
 
-Wait for a while to start the solr,
-Open '''http://localhost:8983/solr/#/~cores/''' in your browser, Follow '''Add Core ''' > then fill ''''crawldb'''' for both ''name'' and ''instanceDir'' form fields and click '''Add Core'''.
-
-Now the Crawldb core is ready, go to inject urls phase.
+Now the crawldb core is ready, go to Inject Seed URLs phase.
 
 ===== Cloud mode =====
 // Coming soon
 
-==== Inject Seed urls ====
+==== Inject Seed URLs ====
 Open a file called '''seed.txt''' and enter your seed urls. Example : 
 <pre>
 http://nutch.apache.org/
 http://tika.apache.org/
 </pre>
 
-If not already, build the `sparkler-app` jar referring to build instructions (TODO:link here)
+If not already, build the `sparkler-app` jar referring to [Build Instructions](../Build-and-Deploy)
 
-To inject urls, run the following command.
+To inject URLs, run the following command.
 
 <pre>
 $ java -jar sparkler-app-0.1.jar inject -sf seed.txt
@@ -53,7 +50,7 @@ $ java -jar sparkler-app-0.1.jar inject -sf seed.txt
 >>jobId = sparkler-job-1465352569649
 </pre>
 
-This step just injected 2 urls. In addition we got a jobId `sparkler-job-1465352569649`.
+This step just injected 2 URLs. In addition, we got a jobId `sparkler-job-1465352569649`.
 Suppose, to inject more seeds to the crawldb later phase, we can update using this job id.
 Usage :
 <pre>
