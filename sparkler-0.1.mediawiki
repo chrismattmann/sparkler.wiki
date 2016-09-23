@@ -40,7 +40,7 @@ http://nutch.apache.org/
 http://tika.apache.org/
 </pre>
 
-If not already, build the `sparkler-app` jar referring to [Build Instructions](../Build-and-Deploy)
+If not already, build the `sparkler-app` jar referring to [[Build and Deploy]] instructions.
 
 To inject URLs, run the following command.
 
