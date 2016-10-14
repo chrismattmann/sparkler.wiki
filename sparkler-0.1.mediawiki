@@ -11,7 +11,7 @@ Apache Solr (Tested on 6.0.1)
 mkdir ~/work/sparkler/ -p
 cd ~/work/sparkler/
 # Download Solr Binary
-wget "http://apache.mirrors.hoobly.com/lucene/solr/6.0.1/solr-6.0.1.tgz"  # pick your version and mirror
+wget "http://archive.apache.org/dist/lucene/solr/6.0.1/solr-6.0.1.tgz"  # pick your version and mirror
 # Extract Solr
 tar xvzf solr-6.0.1.tgz
 # Add crawldb config sets
