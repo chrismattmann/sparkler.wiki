@@ -1,4 +1,4 @@
-## Sparkler Visual Dashboard using Banana!!!
+## Sparkler Visual Dashboard using Banana
 
 We are using Banana to visualize the crawl statistics. Assuming you have already cloned the repository, follow the 5 easy steps to run the dashboard:
 
