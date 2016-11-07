@@ -2,7 +2,7 @@
 
 We are using Banana to visualize the crawl statistics. Assuming you have already cloned the repository, follow the 5 easy steps to run the dashboard:
 
-(a) Change directory to `${SPARKLER_GIT_SOURCE_PATH}/sparkler-ui/banana`  
+(a) Change directory to `${SPARKLER_GIT_SOURCE_PATH}`  
 (b) Run the following commands, in order, to download Banana:
 
     git submodule init
