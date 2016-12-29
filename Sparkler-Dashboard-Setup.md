@@ -29,3 +29,6 @@ Note: The destination of war should be `${SOLR_DIRECTORY_PATH}/server/solr-webap
 
 ### Link to Dashboard 
 Visit [http://localhost:8983/banana](http://localhost:8983/banana)
+
+##### Load the Default Dashboard 
+`${SPARKLER_GIT_SOURCE_PATH}/sparkler-ui/dashboard/Sparkler-Dashboard-Basic`
