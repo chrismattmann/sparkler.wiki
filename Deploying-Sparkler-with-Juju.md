@@ -6,7 +6,12 @@ The simplest way to deploy Sparkler currently is by using the available bundles.
 
 # Deploying with Single Solr
 
-juju deploy cs:~spiculecharms/sparkler-basic
+    juju deploy cs:~spiculecharms/sparkler-basic
+    juju run --unit solr/0 "wget https://dl.dropboxusercontent.com/u/8503756/crawldb.tgz -O /tmp/crawldb.tgz"
+    juju run --unit solr/0 "tar xvfz /tmp/crawldb.tgz -C /opt/solr/server/solr/"
+    juju run --unit solr/0 "chown -R solr:solr /opt/solr/server/solr/crawldb"
+    juju run --unit solr/0 "su -c '/opt/solr/bin/solr restart'"
+    juju expose solr
 
 This will give you the very basic deployment a single solr unit and a single sparkler unit.
 
@@ -24,6 +29,12 @@ juju deploy cs:~spiculecharms/sparkler-scalable-spark
 
 # Using Sparkler
 
+We have a number of juju actions written to automate the process:
+
+    juju run-action sparkler/0 addseedurls urls=http://canonical.com,http://nasa.gov
+    juju run-action sparkler/0 inject
+    juju show-action-output ...
+    juju run-action sparkler/0 crawl jobid=
 
 # Scaling 
 
