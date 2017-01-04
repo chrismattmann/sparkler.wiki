@@ -4,6 +4,8 @@ Juju is a application modelling platform from Canonical and will allow users to 
 
 The simplest way to deploy Sparkler currently is by using the available bundles. Bundles are a collection of applications that provide a rough reference architecture. Once deployed you could then add more units, connect to different software or more.
 
+https://youtu.be/akpiHie0QEs
+
 # Deploying with Single Solr
 
     juju deploy cs:~spiculecharms/sparkler-basic
