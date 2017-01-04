@@ -10,7 +10,7 @@ The simplest way to deploy Sparkler currently is by using the available bundles.
     juju run --unit solr/0 "wget https://dl.dropboxusercontent.com/u/8503756/crawldb.tgz -O /tmp/crawldb.tgz"
     juju run --unit solr/0 "tar xvfz /tmp/crawldb.tgz -C /opt/solr/server/solr/"
     juju run --unit solr/0 "chown -R solr:solr /opt/solr/server/solr/crawldb"
-    juju run --unit solr/0 "su -c '/opt/solr/bin/solr restart'"
+    juju run --unit solr/0 "su solr -c '/opt/solr/bin/solr restart'"
     juju expose solr
 
 This will give you the very basic deployment a single solr unit and a single sparkler unit.
