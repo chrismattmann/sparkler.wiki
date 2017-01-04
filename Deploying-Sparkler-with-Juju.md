@@ -47,3 +47,9 @@ We have a number of juju actions written to automate the process:
 
 # Scaling 
 
+## Adding new Spark units
+
+    juju add-unit -n X spark
+
+where X is the number of new servers you want in addition to what you already have in your Spark cluster.
+
