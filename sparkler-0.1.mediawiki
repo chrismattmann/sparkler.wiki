@@ -27,6 +27,7 @@ There are many ways to do this, Here is a relatively easy way to start solr with
 cp -r server/solr/configsets/crawldb server/solr/
 ./bin/solr start
 </pre>
+Wait for a while to start the solr, Open '''http://localhost:8983/solr/#/~cores/''' in your browser, Follow '''Add Core''' > then fill ''''crawldb'''' for both name and instanceDir form fields and click '''Add Core'''.
 ===== Verify Solr =====
 After above steps you should have a core named "crawldb" in solr. You can verify it by opening [http://localhost:8983/solr/crawldb/select?q=*] in your browser. This link should give a valid solr response with 0 documents.   
 
