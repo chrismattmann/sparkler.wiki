@@ -77,7 +77,7 @@ Connecting to ZooKeeper at localhost:9983 ...
 SolrCloud example running, please visit: http://localhost:8983/solr
 ```
 Now we know from previous setup that our collection name is ''crawldb'' and zookeeper service is at ''localhost:9983'', lets configure it.
-Open <code>resources/sparkler-default.yaml</code> and set <code>crawldb.uri: crawldb::localhost:9983</code>
+Open <code>conf/sparkler-default.yaml</code> and set <code>crawldb.uri: crawldb::localhost:9983</code>
 
 === Inject Seed URLs ===
 Open a file called '''seed.txt''' and enter your seed urls. Example : 
