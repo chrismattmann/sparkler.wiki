@@ -14,6 +14,13 @@ The following dependencies will be downloaded from Maven central. Feel free to l
 
 Note that the libraries like Solr-client, spark, kafka etc should match with your own deployment version. For instance, if you have Spark Cluster deployment of v1.6 with Scala 2.11, make sure to set them the same versions for the client libraries in `pom.xml`.
 
+## Using prebuilt Docker image
+
+    docker run -it uscdatascience/sparkler
+    docker tag uscdatascience/sparkler  sparkler-local    # to let bin/dockler.sh use this image instead of rebuilding it
+
+If you prefer to build the latest image from source code, use the instructions below.
+
 ## Docker build
 `cd` to the root directory of the project and issue the following commands:
 
