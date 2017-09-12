@@ -15,10 +15,10 @@ We are using Banana to visualize the crawl statistics. Assuming you have already
 
 (d) Run the following commands to copy the `war` and context configuration to Solr.
 
-    cp -r ${SPARKLER_GIT_SOURCE_PATH}/sparkler-ui/sparkler-dashboard ${SOLR_DIRECTORY_PATH}/server/solr-webapp/
+    cp -r ${SPARKLER_GIT_SOURCE_PATH}/sparkler-ui/target/sparkler-ui-*.war ${SOLR_DIRECTORY_PATH}/server/solr-webapp/sparkler
     cp ${SPARKLER_GIT_SOURCE_PATH}/conf/solr/sparkler-jetty-context.xml ${SOLR_DIRECTORY_PATH}/server/contexts/
 
-Note: The destination of war should be `${SOLR_DIRECTORY_PATH}/server/solr-webapp/sparkler-dashboard/sparkler-ui-0.1-SNAPSHOT.war`  
+Note: The destination of war should be `${SOLR_DIRECTORY_PATH}/server/solr-webapp/sparkler`  
 (e) Start/Restart Solr. Below are the commands:
 
     Stop Solr - `${SOLR_DIRECTORY_PATH}/bin/solr stop
