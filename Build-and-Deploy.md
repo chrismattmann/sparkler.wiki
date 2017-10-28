@@ -48,7 +48,7 @@ This script will do the following:
 
 NOTE: if you would like to build docker image directly
     
-    docker build -f sparkler-deployment/docker-min/Dockerfile . -t sparkler-local
+    docker build -f sparkler-deployment/docker/Dockerfile . -t sparkler-local
     docker run -it -p 8984:8983 sparkler-local
     # inside
     sparkler@inside # /data/solr/bin/solr start
