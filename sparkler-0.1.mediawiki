@@ -11,7 +11,8 @@ Apache Solr (Tested on 6.4.0, recommended, older versions have bugs which affect
 mkdir ~/work/sparkler/ -p
 cd ~/work/sparkler/
 # Download Solr Binary
-wget "http://archive.apache.org/dist/lucene/solr/6.4.0/solr-6.4.0-src.tgz"  # pick your version and mirror
+For Mac : curl "http://archive.apache.org/dist/lucene/solr/6.4.0/solr-6.4.0-src.tgz" -o outfile
+For other: wget "http://archive.apache.org/dist/lucene/solr/6.4.0/solr-6.4.0-src.tgz"  # pick your version and mirror
 # Extract Solr
 tar xvzf solr-6.4.0-src.tgz
 # Add crawldb config sets
