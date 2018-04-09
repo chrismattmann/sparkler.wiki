@@ -15,7 +15,7 @@ wget "http://archive.apache.org/dist/lucene/solr/6.4.0/solr-6.4.0-src.tgz"  # pi
 # Extract Solr
 tar xvzf solr-6.4.0-src.tgz
 # Add crawldb config sets
-cd solr-6.4.0/
+cd solr-6.4.0/solr/
 cp -rv ${SPARKLER_GIT_SOURCE_PATH}/conf/solr/crawldb server/solr/configsets/
 </pre>
 
