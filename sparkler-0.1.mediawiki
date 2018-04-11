@@ -14,7 +14,7 @@ cd ~/work/sparkler/
 For Mac : curl -O http://archive.apache.org/dist/lucene/solr/6.4.0/solr-6.4.0.tgz
 For other: wget "http://archive.apache.org/dist/lucene/solr/6.4.0/solr-6.4.0.tgz"  # pick your version and mirror
 # Extract Solr
-tar xvzf solr-6.4.0-src.tgz
+tar xvzf solr-6.4.0.tgz
 # Add crawldb config sets
 cd solr-6.4.0/
 cp -rv ${SPARKLER_GIT_SOURCE_PATH}/conf/solr/crawldb server/solr/configsets/
