@@ -24,7 +24,6 @@ mkdir /data/zookeeper/logs
 mkdir -p /data/solr/data
 mkdir /data/solr/logs
 mkdir /data/solr-configset
-
 kubectl apply -f deployment.yaml```
 
 If all goes according to plan you should run 
