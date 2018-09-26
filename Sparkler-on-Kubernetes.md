@@ -65,5 +65,4 @@ To run a crawl you ned to pass the Crawl database location to Sparkler. For exam
 
 `kubectl exec -it nonplussed-scorpion-sparkler-5cc975f959-mgh6d bash
 java -jar sparkler-app-0.2.1-SNAPSHOT.jar inject -su bbc.co.uk -cdb crawldb:zookeeper-service:32181
-
 java -jar sparkler-app-0.2.1-SNAPSHOT.jar crawl -id <returned job id> -i 1 -cdb crawldb::zookeeper-service:32181`
