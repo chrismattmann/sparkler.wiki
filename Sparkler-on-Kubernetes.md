@@ -18,14 +18,14 @@ Download the yaml file to your Kubernetes controller:
 
 Then if you're using a Minikube or manual deployment create the directories:
 
-`mkdir -p /data/zookeeper/datalog
+```mkdir -p /data/zookeeper/datalog
 mkdir /data/zookeeper/data
 mkdir /data/zookeeper/logs
 mkdir -p /data/solr/data
 mkdir /data/solr/logs
 mkdir /data/solr-configset
 
-kubectl apply -f deployment.yaml`
+kubectl apply -f deployment.yaml```
 
 If all goes according to plan you should run 
 
