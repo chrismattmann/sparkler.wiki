@@ -1,23 +1,8 @@
-# Local or native jar build
-## Requirements
-### To Build :
-+ Apache Maven (Tested on v3.3.x)
-+ JDK (Tested on Oracle JDK 1.8)
-+ Working internet connection to retrieve maven dependencies
-
-The following dependencies will be downloaded from Maven central. Feel free to look inside the `pom.xml` for the current versions being used. 
-+ Apache Spark 
-+ Apache Nutch
-+ Apache Kafka Client
-+ Apache Solr Client
-+ Scala
-
-Note that the libraries like Solr-client, spark, kafka etc should match with your own deployment version. For instance, if you have Spark Cluster deployment of v1.6 with Scala 2.11, make sure to set them the same versions for the client libraries in `pom.xml`.
-
-## Using prebuilt Docker image
+# Using prebuilt Docker image
 
     docker run -it uscdatascience/sparkler
-    docker tag uscdatascience/sparkler  sparkler-local    # to let bin/dockler.sh use this image instead of rebuilding it
+    docker tag uscdatascience/sparkler  sparkler-local    
+    # Tagging lets bin/dockler.sh use this downloaded image instead of rebuilding from scratch
 
 If you prefer to build the latest image from source code, use the instructions below.
 
@@ -53,4 +38,31 @@ NOTE: if you would like to build docker image directly
     # inside
     sparkler@inside # /data/solr/bin/solr start
     sparkler@inside # /data/sparkler/bin/sparkler.sh [crawl|inject] -h
+
+--- 
+
+# Local or native jar build
+## Requirements
+### To Build :
++ Apache Maven (Tested on v3.3.x)
++ JDK (Tested on Oracle JDK 1.8)
++ Working internet connection to retrieve maven dependencies
+
+The following dependencies will be downloaded from Maven central. Feel free to look inside the `pom.xml` for the current versions being used. 
++ Apache Spark 
++ Apache Nutch
++ Apache Kafka Client
++ Apache Solr Client
++ Scala
+
+Note that the libraries like Solr-client, spark, kafka etc should match with your own deployment version. For instance, if you have Spark Cluster deployment of v1.6 with Scala 2.11, make sure to set them the same versions for the client libraries in `pom.xml`.
+
+```bash
+mvn clean compile package
+```
+
+This should produce `build` directory that has everything (except solr) required to run sparkler. 
+For solr setup see [this page](../sparkler-0.1). 
+
+
    
