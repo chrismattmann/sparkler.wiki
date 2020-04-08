@@ -62,7 +62,7 @@ mvn clean compile package
 ```
 
 This should produce `build` directory that has everything (except solr) required to run sparkler. 
-For solr setup see [this page](../sparkler-0.1). 
+For solr setup see [this page](sparkler-0.1). 
 
 
    
