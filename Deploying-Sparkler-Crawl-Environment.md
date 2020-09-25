@@ -2,8 +2,10 @@ The easiest, if not the most scalable way to get going. Docker Compose is pretty
 Checkout or copy and paste the [docker-compose.yaml](https://github.com/USCDataScience/sparkler/blob/master/sparkler-sce/compose/docker-compose.yaml) file from the sparkler repo.
 
 Once downloaded run:
-```docker network create sparkler
-docker-compose up```
+```
+docker network create sparkler && \
+docker-compose up
+```
 
 from the same directory your file is in.
 When it starts in another terminal run:
