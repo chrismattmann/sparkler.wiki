@@ -1,5 +1,9 @@
 ## Basics
 
+### Headers
+
+### Enabling Plugins
+
 ## Advanced Usage
 
 ### Plugins
