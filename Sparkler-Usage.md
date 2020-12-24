@@ -4,17 +4,19 @@
 
 ### Enabling Plugins
 
-## Advanced Usage
-
-### Plugins
-
-#### Fetcher Chrome
+### Basic Plugins
 
 #### Fetcher HTMLUnit
 
 #### Regex
 
 #### Samehost
+
+## Advanced Usage
+
+### Plugins
+
+#### Fetcher Chrome
 
 #### URL Injector
 
