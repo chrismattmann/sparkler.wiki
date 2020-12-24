@@ -11,17 +11,27 @@ This example basically says crawl bbc.co.uk and label the id test. The id is opt
 
 Crawls are always in 2 steps, the inject phase just preseeds the database. Then the crawl phase iterates through the seeded urls and populates the database with the crawl results.
 
-### Headers
+### Configuration
 
-### Enabling Plugins
+The default configuration file is in the conf directory named, sparkler-default.yaml. In here you will find sensible defaults for most things. You can set various plugins, headers, kafka config and more.
 
-### Basic Plugins
+#### Fetcher Properties
 
-#### Fetcher HTMLUnit
+The main place to tweak settings is the fetcher properties. In here you can set the server delay, which is the pause between crawl requests, this stops Sparkler spamming the servers causing undue load and also trying to make us look a little less like a robot.
 
-#### Regex
+You can also set fetcher headers, in here are the standard headers that get sent with the request to make you look like a browser.
 
-#### Samehost
+You can also enable the fetcher.user.agents property which will cycle through the headers in the file.
+
+#### Enabling Plugins
+
+#### Basic Plugins
+
+##### Fetcher HTMLUnit
+
+##### Regex
+
+##### Samehost
 
 ## Advanced Usage
 
