@@ -25,13 +25,28 @@ You can also enable the fetcher.user.agents property which will cycle through th
 
 #### Enabling Plugins
 
+You enable plugins by editing the plugins.active block. This list of plugins is the defaults shipped with Sparkler and you can enable or disable any of the supplied plugins by adding or removing the # comment symbol.
+
 #### Basic Plugins
 
-##### Fetcher HTMLUnit
+Enabled by default are the urlfilter-regex and urlfilter-samehost.
+
+These plugins provide a couple of sensible function that allow Sparkler to crawl without downloading the world. Regex will filter out some urls and links it picks up so it doesn't download loads of useless stuff. Samehost will, by default, ensure your crawl is limited to the same domain.
+
+##### Samehost
+
+This plugin does what it says on the tin, ensures the crawl is limited to the same host, so that you don't end up in a completely different domain, crawling completely different stuff. Of course, you may want that, in which case disable this plugin.
+
 
 ##### Regex
 
-##### Samehost
+This url provides more flexiblity over the samehost plugin. Out of the box it will prevent a number of file urls being picked up, so for example, you don't crawl PDFs, videos, images etc. It also filters out ftp sites and mailto addresses, infinite loops and local files.
+
+To adjust the regex, you can simply edit the regex-urlfilter.txt file which manages all the regex expressions that are required for matching.
+
+##### Fetcher HTMLUnit
+
+Also supplied with Sparkler is the fetcher htmlunit plugin. This plugin is a slightly different browser backend that allows you to crawl sites using a different engine. If you find the basic default(fastest) crawler doesn't work, then have a look at this one, and if this doesn't work checkout the other plugins below for more support.
 
 ## Advanced Usage
 
