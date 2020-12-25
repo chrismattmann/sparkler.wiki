@@ -70,52 +70,56 @@ The url injector plugin is an advanced plugin that allows you to interact with s
 
 For this you need a simple replace configuration:
 
-`url.injector:`
-  `mode: replace`
-  `values:`
-    `- Tom`
-    `- Dick`
-    `- Harry`
+```
+url.injector:
+  mode: replace
+  values:
+    - Tom
+    - Dick
+    - Harry
+```
 
 Equally if you wanted to submit a form you can use the form mode:
 
-`url.injector:`
-  `mode: form`
-  `values:`
-    `- Tom `
-    `- Dick`
-    `- Harry`
-  `form:`
-    `hdnField: "submit"`
-    `txtRequired: ""`
-    `radSearchBy: "drugname"`
-    `txtName: "${token}"`
-    `selTC: ""`
-    `selProgram: "MA"`
-    `txtDateOfService: "12/01/2020"`
-
+```
+url.injector:
+  mode: form
+  values:
+    - Tom 
+    - Dick
+    - Harry
+  form:
+    hdnField: "submit"
+    txtRequired: ""
+    radSearchBy: "drugname"
+    txtName: "${token}"
+    selTC: ""
+    selProgram: "MA"
+    txtDateOfService: "12/01/2020"
+```
 In the example above the form fields are the various data fields defined in the POST request which you can find in the browser developer tools. ${token} is the placeholder for the values to be injected. So in this example if you submitted your crawl with 1 url and 3 values, you'll end up with 3 entries in the database ready to do a form submit of the site for the different values.
 
 There is also a selenium mode. This mode is the most involved, but allows you to crawl the same site numerous times, with various values whilst using Selenium to interact with the site.
 
 For example:
 
-`url.injector:`
-  `mode: selenium`
-  `values:`
-    `- Tom`
-    `- Dick`
-    `- Harry`
-  `selenium:`
-    `1:`
-      `operation: click`
-      `value: id:ctl00_ContentPlaceHolder1_rcbDrugName_Arrow`
-    `2:`
-      `operation: keys`
-      `value: "id:ctl00_ContentPlaceHolder1_rcbDrugName_Input:${token}"`
-    `3:`
-      `operation: click`
-      `value: "id:ctl00_ContentPlaceHolder1_DrugSearch"`
+url.injector:
+  mode: selenium
+  values:
+    - Tom
+    - Dick
+    - Harry
+  selenium:
+    1:
+      operation: click
+      value: id:ctl00_ContentPlaceHolder1_rcbDrugName_Arrow
+    2:
+      operation: keys
+      value: "id:ctl00_ContentPlaceHolder1_rcbDrugName_Input:${token}"
+    3:
+      operation: click
+      value: "id:ctl00_ContentPlaceHolder1_DrugSearch"
+```
 
 The order in which we execute the script is important so they are arranged numerically. From there we can click or press keys. We support id, class and name types followed by the value name. In this example, we click an element defined by its id, then we enter the token value into the input box, again found by its id, and then we click a button, found by its id. This way we can search a site many times for various different search inputs without having to create a long script to do the injection for us.
 
