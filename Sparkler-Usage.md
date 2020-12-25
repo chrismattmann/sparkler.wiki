@@ -103,6 +103,7 @@ There is also a selenium mode. This mode is the most involved, but allows you to
 
 For example:
 
+```
 url.injector:
   mode: selenium
   values:
