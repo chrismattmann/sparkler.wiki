@@ -57,7 +57,21 @@ Also supplied with Sparkler is the fetcher htmlunit plugin. This plugin is a sli
 Fetcher Chrome is a plugin that allows you to run crawls using a full chrome headless browser. This uses the Selenium engine to drive the browser and so the easiest way to do this is using the browserless/chrome docker image and pointing Sparkler at that. You can of course run your own, but this is tried and tested.
 
 There are various settings you can configure to alter the default behaviour.
-
+```yaml
+  fetcher.chrome:
+    #Set timeout to > -1 to enable the wait for element visibility for some ajax sites.
+    chrome.wait.timeout: -1
+    #Element name
+    chrome.wait.element: "some element"
+    #What type of element, class, name, id
+    chrome.wait.type: "class"
+    chrome.dns: "http://localhost:3000/webdriver"
+    #chrome.selenium.enabled: "true"
+    #chrome.selenium.script.click: "id:txtName"
+    #chrome.selenium.script.keys: "COR"
+    #chrome.selenium.script.click: "id:btnSearch" 
+    #chrome.proxy.address: 127.0.0.1:9998
+```
 Firstly there is the chrome.dns setting. This allows users to set the IP address of the Chrome instance.
 
 Then there is chrome.proxy.address. Because Selenium is a user interaction emulator it doesn't return http status codes, header information etc, to fix that problem we run the browserup proxy. If you don't provide an address is will launch a local proxy, configure it appropriately and run it in the Sparkler instance. If you require more flexibility, you can launch your own Browserup proxy and then point this configuration variable at it.
@@ -70,7 +84,7 @@ The url injector plugin is an advanced plugin that allows you to interact with s
 
 For this you need a simple replace configuration:
 
-```
+```yaml
 url.injector:
   mode: replace
   values:
@@ -81,7 +95,7 @@ url.injector:
 
 Equally if you wanted to submit a form you can use the form mode:
 
-```
+```yaml
 url.injector:
   mode: form
   values:
@@ -103,7 +117,7 @@ There is also a selenium mode. This mode is the most involved, but allows you to
 
 For example:
 
-```
+```yaml
 url.injector:
   mode: selenium
   values:
@@ -133,3 +147,36 @@ Sometimes running simple GETs may not be enough. For example if you wanted to cr
 Sometimes it makes sense to setup a set of default configuration options but then change some of them on the fly. For example if you're using Sparkler as a service, it might be hard to update a YAML file every time you want to search a different site with different settings. As such you can use the -co option to update any of the config options. To do this you need to convert the config you have from YAML to JSON using an online converter of your choice, then you can use the converted JSON, or just a subsection of it in the flag to update settings. You can either override or add to the existing configuration, either will work. You do need to keep the same structure though, as it merges both the original file and then the override with any override values taking precidence over the file default values. 
 
 Also, depending on what you're planning on overriding, you'll either need to override the inject command or the crawl command, if you don't know which, just provide the same co flags for both and it will be fine.
+
+For example:
+
+```json
+{
+   "fetcher.headers":{
+      "User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_6) AppleWebKit/537.36 (KHTML, like Gecko) Sparkler/0.2.1-SNAPSHOT",
+      "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+      "Accept-Language":"en-US,en"
+   },
+   "plugins.active":[
+      "urlfilter-regex",
+      "urlfilter-samehost",
+      "url-injector"
+   ],
+   "plugins":{
+      "form":{
+         "selTC":"",
+         "txtRequired":"",
+         "radSearchBy":"drugname",
+         "txtDateOfService":"12/01/2020",
+         "selProgram":"MA",
+         "hdnField":"submit",
+         "txtName":"${token}"
+      }
+   }
+}
+```
+
+Of course on the command line you can pass it in compressed like this:
+
+```command
+./sparkler -su https://news.bbc.co.uk -co '{"fetcher.headers":{"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_6) AppleWebKit/537.36 (KHTML, like Gecko) Sparkler/0.2.1-SNAPSHOT","Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8","Accept-Language":"en-US,en"},"plugins.active":["urlfilter-regex","urlfilter-samehost","url-injector"],"plugins":{"form":{"selTC":"","txtRequired":"","radSearchBy":"drugname","txtDateOfService":"12/01/2020","selProgram":"MA","hdnField":"submit","txtName":"${token}"}}}'
