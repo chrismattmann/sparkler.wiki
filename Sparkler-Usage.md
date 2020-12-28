@@ -126,4 +126,10 @@ The order in which we execute the script is important so they are arranged numer
 
 ### POST/PUT Commands
 
+Sometimes running simple GETs may not be enough. For example if you wanted to crawl the results of a search engine, it might be better to create a POST request and submit that then read the response. As such, if you want to run a POST or PUT command you can do so by prefixing the url you want to crawl with a POST| or a PUT| . So a POST might look something like: `POST|https://myservice.com?q=somequeryparam` and it would do a POST.
+
 ### Config Override
+
+Sometimes it makes sense to setup a set of default configuration options but then change some of them on the fly. For example if you're using Sparkler as a service, it might be hard to update a YAML file every time you want to search a different site with different settings. As such you can use the -co option to update any of the config options. To do this you need to convert the config you have from YAML to JSON using an online converter of your choice, then you can use the converted JSON, or just a subsection of it in the flag to update settings. You can either override or add to the existing configuration, either will work. You do need to keep the same structure though, as it merges both the original file and then the override with any override values taking precidence over the file default values. 
+
+Also, depending on what you're planning on overriding, you'll either need to override the inject command or the crawl command, if you don't know which, just provide the same co flags for both and it will be fine.
