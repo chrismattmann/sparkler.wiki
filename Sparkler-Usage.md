@@ -21,7 +21,7 @@ The main place to tweak settings is the fetcher properties. In here you can set 
 
 You can also set fetcher headers, in here are the standard headers that get sent with the request to make you look like a browser.
 
-You can also enable the fetcher.user.agents property which will cycle through the headers in the file.
+You can also enable the `fetcher.user.agents` property which will cycle through the headers in the file, this is ideal if you're crawling the same site and would like to look a little less obvious to any detection scripts the target has.
 
 #### Enabling Plugins
 
