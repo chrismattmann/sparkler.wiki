@@ -4,13 +4,15 @@ Please have docker-compose installed on the local machine. Instructions can be f
 Start the Network with containers for Sparkler, Elasticsearch, Kibana:
 Note: The Sparkler container will not include Solr as the backend is Elasticsearch.
 
+Use the following script to manage the docker-compose network
 <pre>
 cd sparkler-core/sparkler-deployment/docker/elasticsearch
-# Build the sparkler image
-python dockler.py --build
-# Start the network with three containers (Sparkler, Elasticsearch, Kibana)
-python dockler.py --run
+# Display all the options of the script
+python dockler.py --help
 
-# Use the following command to open the Sparkler container in your shell
-python dockler.py --login
+# Start the network with three containers (Sparkler, Elasticsearch, Kibana)
+python dockler.py --up
+
+# Stop the network
+python dockler.py --down
 </pre>
