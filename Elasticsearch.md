@@ -1,4 +1,4 @@
-# Elasticsearch
+# Start Sparkler with Elasticsearch
 Please have docker-compose installed on the local machine. Instructions can be found [here.](https://docs.docker.com/compose/install/)
 
 Start the Network with containers for Sparkler, Elasticsearch, Kibana:
