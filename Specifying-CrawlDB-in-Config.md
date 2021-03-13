@@ -43,9 +43,11 @@ To add a crawldb to this config file, add in the URI and specify the new crawldb
 
 [Constants.java](https://github.com/USCDataScience/sparkler/blob/master/sparkler-core/sparkler-api/src/main/java/edu/usc/irds/sparkler/Constants.java) holds an interface through which the config file values can be accessed. In code, this will look like:
 <pre>
+import edu.usc.irds.sparkler.Constants
 Constants.key.CRAWLDB_BACKEND  # for example, this may equal 'solr' or 'elasticsearch'
 </pre>
 To get the crawldb URI, use [SparklerConfiguration.java](https://github.com/USCDataScience/sparkler/blob/master/sparkler-core/sparkler-api/src/main/java/edu/usc/irds/sparkler/SparklerConfiguration.java)'s getDatabaseURI() method. This uses Constants.key.CRAWLDB_BACKEND to determine the appropriate backend URI to return. In code, this might look like:
 <pre>
+import edu.usc.irds.sparkler.SparklerConfiguration
 config.getDatabaseURI()  # where config is a SparklerConfiguration instance
 </pre>
