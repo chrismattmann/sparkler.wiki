@@ -1,14 +1,11 @@
-## NOTE: THESE CHANGES HAVE NOT BEEN MERGED YET, SO THE LINKED FILES BELOW MAY NOT LOOK AS MENTIONED
-
-All files for the StorageProxyFactory Abstraction are located in the storage directory (TODO: link directory once changes are merged).
-
 ## Purpose
 
 The StorageProxyFactory is used to abstract out implementation that is storage-engine-specific. Ideally, the code would not need to know which storage engine the user wants to use. Instead, it would make calls to the StorageProxyFactory that would return the appropriate parameters and implementation based on the storage engine specified in the config file (look [here](https://github.com/USCDataScience/sparkler/wiki/Specifying-CrawlDB-in-Config) for more on the config file).
 
 ## Structure
 
-(TODO: link files once merged)
+All files for the StorageProxyFactory Abstraction are located in the [storage directory](https://github.com/USCDataScience/sparkler/tree/master/sparkler-core/sparkler-app/src/main/scala/edu/usc/irds/sparkler/storage). NOTE: Elasticsearch counterparts are coming in a future pull request.
+
 <pre>
 StorageProxyFactory.scala
 StorageProxy.scala
@@ -22,4 +19,4 @@ From bottom-up, each storage engine has a *Proxy.scala (ex: SolrProxy.scala). Th
 
 ## Ongoing Work
 
-The team will be expanding on this factory pattern abstraction in the coming weeks/months. This will likely include more abstraction for other storage-related code.
+The team will be expanding on this factory pattern abstraction in the coming weeks/months. This will likely include more abstraction for other storage-related code as well as the introduction of Elasticsearch-specific code.
