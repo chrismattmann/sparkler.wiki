@@ -9,9 +9,9 @@ All files for the StorageProxyFactory Abstraction are located in the [storage di
 <pre>
 StorageProxyFactory.scala
 StorageProxy.scala
-solr
+solr/
   SolrProxy.scala
-elasticsearch
+elasticsearch/
   ElasticsearchProxy.scala
 </pre>
 
