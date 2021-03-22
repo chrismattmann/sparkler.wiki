@@ -1,5 +1,3 @@
-## NOTE: THESE CHANGES HAVE NOT BEEN MERGED YET, SO THE LINKED FILES BELOW MAY NOT LOOK AS MENTIONED
-
 ### General note on config file modifications:
 
 The config file in question is sparkler-default.yaml. However, there are 3 sparkler-default.yaml config files in use:
