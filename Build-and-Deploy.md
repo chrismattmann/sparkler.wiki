@@ -19,6 +19,10 @@ a slightly more refined query may look similar to this:
 
 ```https://9200-<gitpod workspace>.ws-eu31.gitpod.io/crawldb/_search?q=crawl_id:<some crawl id>&_source_includes=url,status&pretty&size=200```
 
+### IntelliJ Tweaks
+
+If you use IntelliJ via Gitpod, it doesn't ship with the Scala plugin by default, to fix this problem and save jumping through hoops I created a dotfiles script to install the plugin when the workspace is created: https://gitlab.com/magicaltrout/gitpoddotfiles to install this, add it to your dotfiles setup in the Gitpod user preferences. Feel free to fork it to improve or customise it.
+
 # Using prebuilt Docker image
 
     docker run -it uscdatascience/sparkler
