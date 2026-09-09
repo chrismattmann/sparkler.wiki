@@ -1,0 +1,20 @@
+# Old wiki (2016–2023)
+
+These pages describe the Spark / Docker / Elasticsearch / SCE tree. They are not how you run Sparkler now. Current docs start at [Home](Home).
+
+* [Old Home](Old-Home)
+* [Sparkler Usage](Old-Sparkler-Usage)
+* [Build and Deploy](Old-Build-and-Deploy)
+* [CrawlDB in config](Old-Specifying-CrawlDB-in-Config)
+* [SolrCloud](Old-Storing-data-in-SolrCloud)
+* [Elasticsearch backend](Old-Elasticsearch-Backend)
+* [StorageProxyFactory](Old-StorageProxyFactory-Abstraction)
+* [Dashboard / Banana](Old-Sparkler-Dashboard-Setup)
+* [Kubernetes](Old-Sparkler-on-Kubernetes)
+* [docker-compose](Old-docker-compose)
+* [SCE](Old-Using-SCE)
+* [Deploying SCE](Old-Deploying-Sparkler-Crawl-Environment)
+* [Notes for Nutch users](Old-Notes-for-Apache-Nutch-Users-and-developers)
+* [Adding a plugin](Old-Example-for-adding-a-new-plugin)
+* [Internals](Old-Sparkler-Internals)
+* [v0.1 notes](Old-sparkler-0.1)
