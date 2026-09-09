@@ -9,14 +9,14 @@ seeds  →  inject  →  Solr crawldb (UNFETCHED)
        →  Tika parse (text, metadata, HTML outlinks)
        →  filter (regex, same-host) + score
        →  upsert FETCHED + new UNFETCHED
-       →  FastAPI :8180  +  Vue 3
+       →  FastAPI :8180  +  Vue 3 / D3
 ```
 
 | Piece | What it does |
 | --- | --- |
 | **Crawl** `sparkler/crawl/` | inject, generate, fetch, parse, upsert |
-| **Control** `sparkler/control/` + FastAPI | jobs, seeds, labels, keyword scorer, start crawl |
-| **View** `web/` | Vue 3: Jobs, Seeds, Documents, Frontier, Stats |
+| **Control** `sparkler/control/` + FastAPI | jobs, seeds, labels, keyword scorer, charts rollups, start crawl |
+| **View** `web/` | Vue 3 + D3: Jobs, Seeds, Documents, Frontier, Stats |
 | Solr 10 `crawldb` | Catalog. Unique key is `sha1(crawl_id + url)` |
 | Apache Tika | Text, MIME, metadata (`tika_metadata` + `*_s_md`) |
 | SQLite `data/sparkler.sqlite` | Jobs, seeds, labels — not the crawl graph |

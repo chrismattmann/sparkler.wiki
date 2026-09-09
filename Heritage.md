@@ -15,8 +15,8 @@ Old UI/control trees: `sparkler-ui` and `sce-domain-discovery` are archived. Git
 | regex + same-host plugins | `regex-urlfilter.txt` + `--same-host` (`www` = apex) |
 | robots.txt (Nutch port, unfinished) | urllib `robotparser` |
 | Domain discovery (SCE labels) | Documents labels + keyword scorer |
-| Banana / Solr iframe dashboard | Vue Documents + D3 Stats |
-| `-i -1` until empty (broken) | `-i -1` / **until done** |
+| Banana / Solr iframe dashboard | Vue Documents + D3 Stats (heatmap, donuts, bubbles, treemap) |
+| `-i -1` until empty (broken) | `-i -1` / **until done**; same-host leftovers marked FILTERED |
 
 ## Left behind on purpose
 
